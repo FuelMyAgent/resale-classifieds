@@ -1,0 +1,58 @@
+{
+  "name": "resale-classifieds",
+  "version": "1.0.0",
+  "description": "Find and compare second-hand and collectibles prices from your AI agent: second-hand listings from Craigslist and OfferUp (US), Kijiji (Canada), Gumtree (UK and Australia), Trade Me (New Zealand), Wallapop (Spain), Ricardo (Switzerland), Chợ Tốt (Vietnam) and Bonanza; used phone prices from Swappa by model, storage and condition; designer and streetwear resale and sold prices from Grailed and Vestiaire Collective; art, antiques, jewelry and collectibles lots and price results from LiveAuctioneers; rare and antiquarian books from viaLibri; upcoming US estate and garage sales from EstateSales.NET; resale price checks with median, middle half and sample size; and saved watches for new listings and price drops. Every price shows its kind (asking, bid, sold, price result) and when it was fetched, and that it is a listing snapshot, not an offer or a valuation; the plugin finds and compares only and never buys, bids, makes offers, messages sellers or enters personal details, and never shows seller names or phone numbers. Pay per result on your Apify account.",
+  "author": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com",
+    "url": "https://fuelmyagent.com"
+  },
+  "homepage": "https://github.com/FuelMyAgent/resale-classifieds#readme",
+  "repository": "https://github.com/FuelMyAgent/resale-classifieds",
+  "license": "MIT",
+  "keywords": [
+    "second-hand",
+    "resale prices",
+    "used items",
+    "classifieds",
+    "craigslist",
+    "offerup",
+    "kijiji",
+    "gumtree",
+    "wallapop",
+    "swappa",
+    "used phones",
+    "grailed",
+    "vestiaire collective",
+    "designer resale",
+    "collectibles",
+    "auction results",
+    "rare books",
+    "estate sales",
+    "price comparison",
+    "apify"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Resale & Classifieds",
+    "shortDescription": "Second-hand, resale and collectibles prices",
+    "longDescription": "Find and compare second-hand and collectibles prices from your AI agent: second-hand listings from Craigslist and OfferUp (US), Kijiji (Canada), Gumtree (UK and Australia), Trade Me (New Zealand), Wallapop (Spain), Ricardo (Switzerland), Chợ Tốt (Vietnam) and Bonanza; used phone prices from Swappa by model, storage and condition; designer and streetwear resale and sold prices from Grailed and Vestiaire Collective; art, antiques, jewelry and collectibles lots and price results from LiveAuctioneers; rare and antiquarian books from viaLibri; upcoming US estate and garage sales from EstateSales.NET; resale price checks with median, middle half and sample size; and saved watches for new listings and price drops. Every price shows its kind (asking, bid, sold, price result) and when it was fetched, and that it is a listing snapshot, not an offer or a valuation; the plugin finds and compares only and never buys, bids, makes offers, messages sellers or enters personal details, and never shows seller names or phone numbers. Pay per result on your Apify account. Includes 9 skills (classifieds-search, collectibles-auctions, estate-sale-finder, fashion-resale, rare-book-search, resale-cost-estimate, resale-price-check, resale-watch, used-device-prices) and Apify's hosted MCP server limited to FuelMyAgent's Actors. Every skill shows the cost and waits for your yes before the first paid run. After installing, run `codex mcp login resale-listings` to sign in to Apify in the browser.",
+    "developerName": "FuelMyAgent",
+    "category": "Data & Analytics",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Find a used standing desk under 200 dollars on Craigslist in Seattle.",
+      "What do Margiela Tabi boots sell for on Grailed?",
+      "Compare used unlocked iPhone 15 prices on Swappa by condition."
+    ],
+    "websiteURL": "https://github.com/FuelMyAgent/resale-classifieds#readme",
+    "privacyPolicyURL": "https://github.com/FuelMyAgent/resale-classifieds#data-and-privacy",
+    "termsOfServiceURL": "https://github.com/FuelMyAgent/resale-classifieds/blob/main/LICENSE",
+    "brandColor": "#9D174D",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  }
+}

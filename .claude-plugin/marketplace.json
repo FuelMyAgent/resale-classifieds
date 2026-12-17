@@ -1,0 +1,28 @@
+{
+  "name": "fuelmyagent-resale",
+  "owner": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com"
+  },
+  "description": "FuelMyAgent plugins for Claude: resale and classifieds.",
+  "plugins": [
+    {
+      "name": "resale-classifieds",
+      "source": "./",
+      "description": "Resale & Classifieds: search second-hand listings on local classifieds in the US, Canada, the UK, Australia, New Zealand, Spain, Switzerland and Vietnam, compare used phone prices on Swappa, check Grailed sold prices and Vestiaire Collective listings, look up LiveAuctioneers lots and price results, find rare books on viaLibri and US estate sales inside Claude. Finds and compares only; never buys, bids or contacts sellers. Pay per result on Apify.",
+      "category": "productivity",
+      "tags": [
+        "second-hand",
+        "resale prices",
+        "classifieds",
+        "craigslist",
+        "used phones",
+        "designer resale",
+        "collectibles",
+        "rare books",
+        "estate sales",
+        "price comparison"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+# Generated copy of the Claude plugin file; edit the original in commands/ or agents/ and regenerate.
+interface:
+  display_name: "Estate Sale Finder"
+  short_description: "Upcoming US estate and garage sales"
+  brand_color: "#9D174D"
+  default_prompt: "Use $estate-sale-finder to find estate sales in Columbus, Ohio this weekend."
+
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "resale-listings"
+      description: "Apify's hosted MCP server limited to FuelMyAgent's Actors (sign in with Apify)"
+      transport: "streamable_http"
+      url: "https://mcp.apify.com/?tools=muhammadafzal/craigslist-scraper,muhammadafzal/offerup-us-marketplace-scraper,muhammadafzal/kijiji-ca-scraper,muhammadafzal/gumtree-scraper-au-uk-nz-za,muhammadafzal/wallapop-listings-scraper,muhammadafzal/ricardo-ch-scraper,muhammadafzal/chotot-com-scraper,muhammadafzal/bonanza-marketplace-scraper,muhammadafzal/swappa-listings-scraper,muhammadafzal/grailed-fashion-scraper,muhammadafzal/vestiaire-collective-scraper,muhammadafzal/liveauctioneers-scraper,muhammadafzal/vialibri-books-scraper,muhammadafzal/estate-sale-garage-sale-finder"

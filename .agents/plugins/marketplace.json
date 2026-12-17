@@ -1,0 +1,20 @@
+{
+  "name": "fuelmyagent-resale",
+  "interface": {
+    "displayName": "FuelMyAgent"
+  },
+  "plugins": [
+    {
+      "name": "resale-classifieds",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Data & Analytics"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "resale-classifieds",
+  "version": "1.0.0",
+  "description": "Find and compare second-hand and collectibles prices from your AI agent: second-hand listings from Craigslist and OfferUp (US), Kijiji (Canada), Gumtree (UK and Australia), Trade Me (New Zealand), Wallapop (Spain), Ricardo (Switzerland), Chợ Tốt (Vietnam) and Bonanza; used phone prices from Swappa by model, storage and condition; designer and streetwear resale and sold prices from Grailed and Vestiaire Collective; art, antiques, jewelry and collectibles lots and price results from LiveAuctioneers; rare and antiquarian books from viaLibri; upcoming US estate and garage sales from EstateSales.NET; resale price checks with median, middle half and sample size; and saved watches for new listings and price drops. Every price shows its kind (asking, bid, sold, price result) and when it was fetched, and that it is a listing snapshot, not an offer or a valuation; the plugin finds and compares only and never buys, bids, makes offers, messages sellers or enters personal details, and never shows seller names or phone numbers. Pay per result on your Apify account.",
+  "author": {
+    "name": "FuelMyAgent",
+    "email": "info@fuelmyagent.com",
+    "url": "https://fuelmyagent.com"
+  },
+  "homepage": "https://github.com/FuelMyAgent/resale-classifieds#readme",
+  "repository": "https://github.com/FuelMyAgent/resale-classifieds",
+  "license": "MIT",
+  "keywords": [
+    "second-hand",
+    "resale prices",
+    "used items",
+    "classifieds",
+    "craigslist",
+    "offerup",
+    "kijiji",
+    "gumtree",
+    "wallapop",
+    "swappa",
+    "used phones",
+    "grailed",
+    "vestiaire collective",
+    "designer resale",
+    "collectibles",
+    "auction results",
+    "rare books",
+    "estate sales",
+    "price comparison",
+    "apify"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "resale-listings": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}
