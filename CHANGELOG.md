@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 (2026-12-23)
+
+- Every FuelMyAgent plugin now installs from one marketplace, `FuelMyAgent/fuelmyagent`. In Claude Code it takes one command: `claude plugin install resale-classifieds --marketplace FuelMyAgent/fuelmyagent`. The README has the new steps for the Claude app (a link opens it with the marketplace filled in), Codex, GitHub Copilot CLI, Factory Droid and Augment too. A plugin installed as `resale-classifieds@fuelmyagent-resale` keeps working and updating. To switch, first run `claude plugin marketplace remove fuelmyagent-resale`, which removes that copy, and then the new command. The server may ask you to sign in to Apify again.
+- Corrected install commands in the README: Grok Build needs `--trust` and installs nothing without it, Qwen Code no longer asks you to pick the plugin from a list, and Factory Droid gets the marketplace name it knows. Hermes Agent now installs and enables the plugin with one command.
+- The skills, commands and prices are unchanged.
+
 ## 1.0.0 (2026-12-17)
 
 - First release under FuelMyAgent, wrapping 14 Apify Actors through Apify's hosted MCP server (`resale-listings`).

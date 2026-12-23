@@ -66,17 +66,17 @@ Not covered: local classifieds in other countries (for example Germany, France, 
 
 ## How to set it up
 
-1. In Claude Code, add the marketplace and install the plugin:
+1. Install the plugin. In Claude Code (2.1.292 or newer), one command adds the FuelMyAgent marketplace and installs it:
 
    ```bash
-   claude plugin marketplace add FuelMyAgent/resale-classifieds
+   claude plugin install resale-classifieds --marketplace FuelMyAgent/fuelmyagent
    ```
 
-   ```bash
-   claude plugin install resale-classifieds@fuelmyagent-resale
-   ```
+   On an older version, run `claude plugin marketplace add FuelMyAgent/fuelmyagent`, then `claude plugin install resale-classifieds@fuelmyagent`. Claude Code downloads plugins with Git, so Git must be installed.
 
-   In Claude chat and Cowork, add the same marketplace from Customize > Plugins once the plugin is listed there.
+   If you installed the plugin earlier from this repository, remove that copy first so it does not load twice; the [changelog](CHANGELOG.md) has the command.
+
+   In the Claude app (chat and Cowork), [open the plugin in Claude](https://claude.ai/customize/plugins/new?marketplace=FuelMyAgent%2Ffuelmyagent&plugin=resale-classifieds). The **Add marketplace** window comes up with the address filled in: press **Sync**, then **Add** on the plugin. To do it by hand, open **Customize > Plugins**, choose **Add > Add marketplace > Add from a repository** and enter `FuelMyAgent/fuelmyagent`, then choose the plugin and press **Add**.
 2. Connect the **resale-listings** server (in Claude, the plugin's **Connectors** tab; in Claude Code, `/mcp`). It is Apify's official MCP server (`mcp.apify.com`) limited to the plugin's 14 Actors, so a browser window opens for you to sign in or create a free Apify account. Free accounts include monthly usage credit, so you can try it without adding a card. Claude may note that the server is not a separately registered directory connector; that is expected, because it is Apify's hosted server rather than one FuelMyAgent runs.
 3. Ask for second-hand listings, a price check, used phone prices, fashion resale, auction lots, rare books, estate sales or a resale report.
 
@@ -99,18 +99,18 @@ The skills and the **resale-listings** server are the same in every app; only th
 | Antigravity, Kiro, Devin, Factory Droid, Augment, Junie, Mistral Vibe | [More agents](#more-agents) | skills and resale-listings server, plus commands and agent where the app supports them |
 | Any other agent with skills support | [More agents](#more-agents) | skills, plus the server URL added by hand |
 
-Version 1.0.0 passes the plugin validators of Claude Code 2.1.345 and Hermes Agent 1.0.3. The install commands below follow each app's published plugin format, with the same manifests FuelMyAgent ships for every plugin; they were not run in each app for this release.
+Version 1.0.1 passes the plugin validators of Claude Code 2.1.354 and Hermes Agent 1.0.3. On 2026-12-23 the install commands for Claude Code, Codex, GitHub Copilot CLI, Grok Build and Qwen Code were run, and the plugin installed in each. The commands for the other apps follow each app's published plugin format and were not run for this release.
 
 ### OpenAI Codex
 
 Needs Codex CLI 0.142 or newer (`codex update`). The Codex app uses the same settings, so the plugin appears there too.
 
 ```bash
-codex plugin marketplace add FuelMyAgent/resale-classifieds
+codex plugin marketplace add FuelMyAgent/fuelmyagent
 ```
 
 ```bash
-codex plugin add resale-classifieds@fuelmyagent-resale
+codex plugin add resale-classifieds@fuelmyagent
 ```
 
 ```bash
@@ -127,16 +127,16 @@ gemini extensions install https://github.com/FuelMyAgent/resale-classifieds
 
 When Gemini CLI first connects to the resale-listings server it opens Apify's sign-in page in your browser; if it does not, run `/mcp auth resale-listings` inside Gemini CLI. The extension adds the skills, the `/find-secondhand`, `/resale-price`, `/used-phones`, `/designer-resale`, `/auction-lots`, `/rare-books`, `/estate-sales`, `/watch-resale` and `/resale-report` commands and the resale-report-writer subagent. Update it later with `gemini extensions update resale-classifieds`.
 
-Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/resale-classifieds`.
+Qwen Code installs the same extension: `qwen extensions install FuelMyAgent/resale-classifieds:resale-classifieds`.
 
 ### GitHub Copilot CLI and VS Code
 
 ```bash
-copilot plugin marketplace add FuelMyAgent/resale-classifieds
+copilot plugin marketplace add FuelMyAgent/fuelmyagent
 ```
 
 ```bash
-copilot plugin install resale-classifieds@fuelmyagent-resale
+copilot plugin install resale-classifieds@fuelmyagent
 ```
 
 In a Copilot CLI session, run `/mcp auth resale-listings` to sign in to Apify. The plugin adds the skills, the nine commands, the resale-report-writer agent and the resale-listings server.
@@ -146,10 +146,10 @@ In VS Code, turn on the `chat.plugins.enabled` setting, run **Chat: Install Plug
 ### Grok Build
 
 ```bash
-grok plugin install FuelMyAgent/resale-classifieds
+grok plugin install FuelMyAgent/resale-classifieds --trust
 ```
 
-Grok asks you to confirm that you trust the plugin; its resale-listings server stays off until you do. Then open `/mcps`, select **resale-listings** and press `i` to sign in to Apify.
+`--trust` confirms that you trust the plugin; without it, Grok installs nothing. Then open `/mcps`, select **resale-listings** and press `i` to sign in to Apify.
 
 ### Grok Bot and Cursor
 
@@ -162,11 +162,7 @@ On grok.com you can use the Actors today without the skills: open Connectors, ad
 Needs Hermes 0.21.6 or newer, which loads Agent Plugins packages (a root `plugin.json`).
 
 ```bash
-hermes plugins install FuelMyAgent/resale-classifieds --no-enable
-```
-
-```bash
-hermes plugins enable resale-classifieds
+hermes plugins install FuelMyAgent/resale-classifieds --enable
 ```
 
 The package declares the resale-listings server, but Hermes signs in to a remote server only when your own configuration asks for it. Register the server under the same name with browser sign-in, so Hermes uses your Apify account for it. Run this in a terminal, not from a script, because Hermes starts the sign-in only when it can talk to you:
@@ -206,8 +202,8 @@ For the commands and the resale-report-writer subagent, copy the `opencode/comma
 | Google Antigravity | `agy plugin install https://github.com/FuelMyAgent/resale-classifieds` |
 | Kiro | Powers panel, **Add Custom Power**, **Import power from GitHub**, then `https://github.com/FuelMyAgent/resale-classifieds` |
 | Devin (formerly Windsurf) | `devin plugins install FuelMyAgent/resale-classifieds` |
-| Factory Droid | `droid plugin marketplace add FuelMyAgent/resale-classifieds`, then `droid plugin install resale-classifieds@fuelmyagent-resale --scope user` |
-| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/resale-classifieds`, then enable the plugin in `/plugins` |
+| Factory Droid | `droid plugin marketplace add FuelMyAgent/fuelmyagent`, then `droid plugin install resale-classifieds@fuelmyagent --scope user` |
+| Augment (Auggie CLI) | `auggie plugin marketplace add FuelMyAgent/fuelmyagent`, then enable the plugin in `/plugins` |
 | JetBrains Junie CLI | `/extensions marketplace add FuelMyAgent/resale-classifieds`, then `/extensions install resale-classifieds` |
 | Mistral Vibe | clone this repository into `~/.vibe/plugins/resale-classifieds`, run `/reload-plugins`, then `/mcp login resale-listings` |
 | Cline, Kilo Code, Amp, Goose and other agents that read Agent Skills | `npx skills add FuelMyAgent/resale-classifieds` installs the skills; then add the server URL below as a remote MCP server with OAuth in that app |
