@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.2 (2026-12-29)
+
+Corrections from the first live test: all 14 Actors were run once with the plugin's inputs, and all returned a row.
+
+- Saved watches for rare books work now. viaLibri gives every listing a new `listingId` on each search, so a re-run showed every book as new. Watches use `marketplaceListingId`, which stays the same. A watch saved earlier is converted on its next run.
+- Rare-book searches check the author, title and year of each row, because viaLibri matches words anywhere in a listing. For first editions, the skill adds the publication year and reads 40 rows, since the cheapest-first order starts with modern reprints.
+- Swappa: iPhones can be looked up by model name. The iPhone 14 Pro page is confirmed; other iPhone addresses are tried with a cap of 5 and checked. Other phones still need a pasted page.
+- Places: Wallapop and the estate-sale finder return rows far from the city asked for. The skills now filter them (Wallapop by city or region, estate sales by distance) and say how many were left out.
+- Bonanza and Gumtree can put promoted listings first, so the first row is no longer taken as the cheapest.
+- Kijiji's posting date is shown when the Actor returns it. Ricardo and Kijiji condition codes, Vestiaire Collective's loose matching, and LiveAuctioneers lots with no bid are described.
+- LiveAuctioneers past results are confirmed.
+- Actors, prices and the server address are unchanged.
+
 ## 1.0.1 (2026-12-23)
 
 - Every FuelMyAgent plugin now installs from one marketplace, `FuelMyAgent/fuelmyagent`. In Claude Code it takes one command: `claude plugin install resale-classifieds --marketplace FuelMyAgent/fuelmyagent`. The README has the new steps for the Claude app (a link opens it with the marketplace filled in), Codex, GitHub Copilot CLI, Factory Droid and Augment too. A plugin installed as `resale-classifieds@fuelmyagent-resale` keeps working and updating. To switch, first run `claude plugin marketplace remove fuelmyagent-resale`, which removes that copy, and then the new command. The server may ask you to sign in to Apify again.

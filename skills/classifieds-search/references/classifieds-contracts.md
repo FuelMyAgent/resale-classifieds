@@ -43,7 +43,8 @@ Send:
 
 - `searchQueries` (up to 10) or `startUrls` (up to 20 objects such as `[{"url": "https://offerup.com/explore/k/iphone"}]`, offerup.com search, category or item URLs; they take precedence). Never send both for one job, and never send neither: an empty input searches "iphone" and is billed.
 - `maxResults` (max 500) is shared across queries. Page 1 gives about 25 to 50 listings.
-- There is **no place input**: OfferUp sets the area from the Actor's network, and the README's sample row is in Toronto. Say "area set by OfferUp, not chosen" and filter rows by `location` if the user named a place.
+- There is **no place input**: OfferUp sets the area from the Actor's network. The README's sample row is in Toronto, and a test run on 2026-12-29 returned a listing in Wichita, Kansas. Say "area set by OfferUp, not chosen" and filter rows by `location` if the user named a place.
+- Keywords match loosely: the test search for "nintendo switch" returned an AirPods case shaped like one. Drop accessories and say how many.
 - Keep `includeDetails` false. Details add seller names and are often refused by OfferUp while still charging the row.
 
 Read: `listingId`, `title`, `price` (asking, number), `currency`, `listingUrl`, `location`, `imageUrls`, `source`, `scrapedAt`. `condition`, `category`, `postedAt` and `shippingAvailable` are filled only by details, so they are usually empty: show "not shown".
@@ -73,7 +74,7 @@ Send:
 
 Read: `listingId`, `title`, `priceAmount` (CAD asking; null when there is none), `priceText` (values such as "Free" or "Please contact"), `currency`, `location`, `sellerType` (`professional` or `private`), `listingUrl`, `imageUrls`, `attributes`, `sourceSearchUrl`, `scrapedAt`. `description` is a short snippet: use it only to summarize condition in a few words.
 
-`sellerName` and `postedAt` are never filled (search pages do not show them); say the posting date is not available from Kijiji.
+`postedAt` can be filled: the Actor's documentation says search pages do not show it, but a test run on 2026-12-29 returned a timestamp. Show it when it is there, and "not shown" when it is empty. `attributes` uses Kijiji's own codes, for example `condition` `usedlikenew` and `forsaleby` `ownr`: show them in words ("used, like new", "owner"). `sellerName` was empty in the test run too; never show it if it is ever filled.
 
 Summary record: key-value store `RUN_SUMMARY`.
 
@@ -108,12 +109,13 @@ Send:
 - `regions`: `uk`, `au` or `nz` (Trade Me, since Gumtree New Zealand has closed). Send one region per job unless the user wants several; the default is UK only. Never send `za`: South Africa returns nothing.
 - `location` keeps rows whose displayed location contains the text (case-insensitive), after extraction. It is not a radius. A postcode matches only if it appears in the location text. Whether `maxResults` counts rows before or after this filter is not documented, so a narrow place can return fewer rows than asked; say so.
 - `minPrice` and `maxPrice` are in the region's own currency (GBP, AUD, NZD); 0 means no limit.
-- Keep `includeDetails` false: details add the seller's name. `responseFormat` `concise` costs the same per row as `detailed`; the Actor says `detailed` adds full descriptions, images and attributes, and does not document which `attributes` concise rows keep. Send `concise`; if condition attributes are missing, say so (or rerun with `detailed` after the user agrees, still never showing descriptions).
+- Keep `includeDetails` false: details add the seller's name. `responseFormat` `concise` costs the same per row as `detailed`; the Actor says `detailed` adds full descriptions, images and attributes, and does not document which `attributes` concise rows keep. A concise Gumtree UK row in a test run on 2026-12-29 had empty `attributes`, so expect no condition. Send `concise`; when condition attributes are missing, say so (or rerun with `detailed` after the user agrees, still never showing descriptions).
 - `maxResults` (max 500) is shared fairly across keywords, URLs and regions.
 
 Read: `listingId`, `title`, `url`, `sourcePlatform` (Gumtree or Trade Me), `region`, `searchKeyword`, `price` (number), `priceText`, `currency`, `location`, `category`, `sellerType` (`private`, `trade`, `dealer` or `in-trade`), `postedAt`, `imageUrl`, `attributes` (condition and other site attributes), `isFeatured`, `scrapedAt`, `warnings`.
 
 - `postedAt` follows the site: relative text on Gumtree UK ("19 days ago"), a date on Gumtree Australia, a timestamp on Trade Me. Show it as given.
+- Promoted listings (`isFeatured` true) can come first and use up part of a small cap.
 - The kind of a Trade Me price (fixed price, start price or bid) is not documented: label it as in `references/resale-rules.md`.
 
 Never show `sellerName` or `description`.
@@ -137,8 +139,8 @@ Send:
 ```
 
 - `queries` (array) or `startUrls` (`[{"url": "https://es.wallapop.com/app/search?keywords=iphone"}]`). Always send one; an empty search is not documented. Never send a `/item/` URL just to get a seller's details.
-- `latitude` and `longitude` set the search centre; the default is Madrid. Use the city centre of the place the user named (approximate values are fine: Madrid 40.4168, -3.7038; Barcelona 41.3874, 2.1686; Valencia 39.4699, -0.3763; Seville 37.3891, -5.9845; Bilbao 43.2630, -2.9350; Málaga 36.7213, -4.4214; Zaragoza 41.6488, -0.8891). Wallapop applies its own radius, which the Actor does not document.
-- `sortBy`: `most_relevance`, `newest`, `price_low_to_high`, `price_high_to_low` or `closest`. Use `newest` for a watch and `price_low_to_high` for "cheapest".
+- `latitude` and `longitude` set the search centre; the default is Madrid. Use the city centre of the place the user named (approximate values are fine: Madrid 40.4168, -3.7038; Barcelona 41.3874, 2.1686; Valencia 39.4699, -0.3763; Seville 37.3891, -5.9845; Bilbao 43.2630, -2.9350; Málaga 36.7213, -4.4214; Zaragoza 41.6488, -0.8891). **The centre is not a limit.** With `sortBy: "newest"` and the centre in Barcelona, a test run on 2026-12-29 returned a listing in Novelda, about 400 km away; runs sorted by `most_relevance` around Madrid returned listings in the Madrid region. So when the user named a place, sort by `most_relevance` or `closest`, keep only rows whose `location.city` or `location.region` fits, and say how many were outside it.
+- `sortBy`: `most_relevance`, `newest`, `price_low_to_high`, `price_high_to_low` or `closest`. Use `newest` for a watch that covers all of Spain, `closest` for a watch in one place, and `price_low_to_high` for "cheapest" (check the place of each row).
 - About 40 listings come per page; `maxResults` (max 1,000) is shared.
 - Wallapop is priced high (USD 0.019 a row): keep the cap at 20 unless the user wants more.
 
@@ -167,7 +169,7 @@ Send:
 - `minPrice` and `maxPrice` are in CHF and filter after extraction.
 - One results page per search (up to 60 listings); `maxResults` max 200.
 
-Read: `listingId`, `title`, `listingUrl`, `price`, `currency` (CHF), `offerType` (`auction` or `fixed_price`), `isAuction`, `condition` (schema.org keys such as `UsedCondition`), `availability`, `endsAt` (auction end), `brand`, `locationCity`, `imageUrl`, `scrapedAt`, `_warnings`.
+Read: `listingId`, `title`, `listingUrl`, `price`, `currency` (CHF), `offerType` (`auction` or `fixed_price`), `isAuction`, `condition` (a code: the README shows schema.org keys such as `UsedCondition`, and a test run on 2026-12-29 returned `acceptable`), `availability`, `endsAt` (auction end), `brand`, `locationCity`, `imageUrl`, `scrapedAt`, `_warnings`.
 
 - Ricardo returns no sold prices or bid counts. On auction rows the Actor does not say whether `price` is the current bid or the start price: label it as in `references/resale-rules.md`, and show `endsAt`.
 
@@ -214,7 +216,7 @@ Send:
 ```
 
 - `searchQueries` (up to 25) or `startUrls` (objects such as `[{"url": "https://www.bonanza.com/listings/..."}]`, Bonanza search, category or listing URLs; never booth URLs, which list one seller). Always send one; an empty search is not documented.
-- `sortBy`: `relevancy`, `price_desc`, `price_asc`, `newest` or `seller_rating`. Sorting applies only within the first 60 results, as the README says.
+- `sortBy`: `relevancy`, `price_desc`, `price_asc`, `newest` or `seller_rating`. Sorting applies only within the first 60 results, as the README says, and promoted listings (`featured` true) can come first: the first row of a `price_asc` test run on 2026-12-29 was a promoted USD 28.80 listing. Sort the rows by price yourself, and never call the first row the cheapest.
 - `minPrice` and `maxPrice` are in USD.
 - **Keep `includeDetails` false**: details cost USD 0.03 more a row and add seller usernames and links.
 - `maxItems` (max 10,000) is shared across queries and URLs.

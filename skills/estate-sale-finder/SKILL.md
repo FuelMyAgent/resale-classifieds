@@ -17,7 +17,7 @@ Read before the first call in a conversation: `references/estate-sale-contract.m
 
 1. **Pin down the place and dates**: one or more US cities with their two-letter state codes (up to 10), and the days the user cares about ("this weekend", a date). Take sale types from the request (estate, moving, garage, tag, online auctions). Ask only when the city is missing. Never ask for the user's address, name or contact details.
 
-2. **Build the input** from `references/estate-sale-contract.md`: always `locations` (the default is New York, NY), `saleTypes` (send `[]` to include auctions), `maxResults` and `includeSourceAddress: false`. There is no ZIP code, radius or date input: filter dates afterwards.
+2. **Build the input** from `references/estate-sale-contract.md`: always `locations` (the default is New York, NY), `saleTypes` (send `[]` to include auctions), `maxResults` and `includeSourceAddress: false`. There is no ZIP code, radius or date input, and sales 60 miles away can come back: filter by `distanceMiles` and dates afterwards.
 
 3. **Estimate the cost** with the price table: one run × start fee + sales × USD 0.015. Default cap: 25 sales for one city; up to 100 across several cities.
 
@@ -25,7 +25,7 @@ Read before the first call in a conversation: `references/estate-sale-contract.m
 
 5. **Run, wait and fetch.** Call `get-actor-run` with the `runId` and `waitSecs: 45` until a terminal status (up to 10 times), then `get-dataset-items` with `limit` equal to the cap and the `SUMMARY` record. Never report a run as done while it is still running, and never invent a sale.
 
-6. **Filter and sort**: leave out sales whose `endDate` has passed, keep those in the user's dates when given (say how many were outside them), mark sales already in progress, and sort by start date.
+6. **Filter and sort**: leave out sales whose `endDate` has passed, keep those in the user's dates when given (say how many were outside them), keep those within the distance the user wants (30 miles when they give none; say how many were farther away), mark sales already in progress, and sort by start date.
 
 7. **Answer** as below, then offer the next step: a saved watch for new sales in the city (`resale-watch` skill), or a CSV.
 

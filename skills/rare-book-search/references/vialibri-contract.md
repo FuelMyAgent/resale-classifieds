@@ -23,11 +23,15 @@ viaLibri is a search engine for rare, antiquarian and out-of-print books that ga
 - `currency` is one of `USD`, `EUR`, `GBP`, `CAD`, `AUD`, `CHF`, `JPY`. viaLibri converts every price into it; the seller's own price stays in `originalPrice`. Use the user's currency.
 - Always send `maxResults` (default 50). `maxPagesPerQuery` is per query (50 listings a page; 1 to 10).
 
+- **The search is full-text and loose.** The words match anywhere in a listing, including the bookseller's description, so other books come back: "Jane Austen first edition" returned a Harry Potter, and "Great Gatsby first edition" sorted by `price.asc` started with a 2016 paperback at USD 1.22. Always check `author`, `title` and `year` on every row.
+- **For a first or early edition, `price.asc` puts cheap modern reprints first**, and they can use up the whole cap. Add the first publication year to the query ("Fitzgerald Great Gatsby 1925"), use a cap of 40, keep only rows whose `year` fits, and say how many were dropped. If few are left, ask the user to set the year range in viaLibri's advanced search and paste the results URL.
+
 ## Output fields to read
 
 | Field | Meaning |
 |---|---|
-| `listingId`, `bookId`, `marketplaceListingId` | IDs |
+| `marketplaceListingId`, `bookId` | IDs that stay the same between searches; use `marketplaceListingId` to recognize a listing |
+| `listingId` | made new for every search (it starts with the date and time), so never use it to compare two runs |
 | `author`, `title`, `year` | the book; edition and publisher details are inside `title` text |
 | `listingType` | `used` (fixed price) or `auction` |
 | `price`, `currency` | asking price **converted by viaLibri** into the chosen currency |

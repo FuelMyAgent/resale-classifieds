@@ -58,6 +58,7 @@ Vestiaire Collective is a luxury resale marketplace (bags, watches, jewelry, sho
 ```
 
 - `query` is a single string, or `startUrls` with objects such as `[{"url": "https://www.vestiairecollective.com/women-bags/handbags/"}]` (search, category, designer or `.shtml` product URLs). `query` is ignored when `startUrls` is sent. Never send neither: the default "chanel bag" search is billed.
+- The query matches loosely: a test run for "hermes kelly" on 2026-12-29 returned a Kelly belt, not a bag. Put the kind of item in the query ("hermes kelly bag"), keep only rows whose `category` fits, and say how many were dropped.
 - **Always send `includeDescription: false`**: descriptions are the seller's own text.
 - There are no country, currency, price, condition, sort or sold inputs. A filtered search page pasted by the user works, but which filter parameters the Actor keeps is not documented. Filter rows by price and condition afterwards and say so.
 - The start fee is USD 0.10 per run on every tier, and the Actor is slow (about 30 seconds to over 2 minutes for a few products). Keep one run per search and a cap of 10 to 20.

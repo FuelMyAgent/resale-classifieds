@@ -12,7 +12,7 @@ Which Actor covers which place and which kind of item. Paths in this file are re
 | United Kingdom | Gumtree | `gumtree-scraper-au-uk-nz-za` | `regions: ["uk"]`, plus the `location` text filter | |
 | Australia | Gumtree | `gumtree-scraper-au-uk-nz-za` | `regions: ["au"]`, plus `location` | |
 | New Zealand | Trade Me (Gumtree NZ has closed) | `gumtree-scraper-au-uk-nz-za` | `regions: ["nz"]`, plus `location` | price kind on Trade Me rows not documented |
-| Spain | Wallapop | `wallapop-listings-scraper` | `latitude`, `longitude` (approximate city centre) and `countryCode: "ES"` | Wallapop applies its own radius; only Spain is documented |
+| Spain | Wallapop | `wallapop-listings-scraper` | `latitude`, `longitude` (approximate city centre) and `countryCode: "ES"` | the centre is not a limit: rows can come from anywhere in Spain, so filter by `location`; only Spain is documented |
 | Switzerland | Ricardo | `ricardo-ch-scraper` | none (Switzerland only); `locale` de, fr or it sets the site language | auction and fixed-price listings mixed; no sold prices |
 | Vietnam | Chợ Tốt, Xe Chợ Tốt | `chotot-com-scraper` | the search URL (see `references/classifieds-contracts.md`) | URL input only; Vietnamese keywords work best |
 | Online, ships to the buyer (US dollars; some GBP) | Bonanza | `bonanza-marketplace-scraper` | none | listings with shipping cost |

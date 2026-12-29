@@ -55,12 +55,12 @@ Several Actors run a sample search when their search field is missing, and that 
 - **Defaults that hide or change results**:
   - Craigslist searches cars and trucks (`cta`) unless `categories` is sent: send `["sss"]` (all for sale).
   - Gumtree searches the UK only unless `regions` is sent; `za` (South Africa) returns nothing.
-  - Wallapop searches around Madrid unless `latitude` and `longitude` are sent.
-  - OfferUp has no place input at all: the search area is set by OfferUp from the Actor's network, and rows can come from anywhere (its README's sample row is in Toronto).
+  - Wallapop searches around Madrid unless `latitude` and `longitude` are sent, and can return rows far from the centre, above all with `sortBy: "newest"`.
+  - OfferUp has no place input at all: the search area is set by OfferUp from the Actor's network, and rows can come from anywhere (a test run on 2026-12-29 returned a listing in Kansas; the README's sample row is in Toronto).
   - Grailed returns active listings only unless `includeSold: true`, which returns sold listings only.
   - LiveAuctioneers keyword searches return upcoming, live and online lots only; past price results need a search URL with `status=archive`.
   - viaLibri sorts by publication year, oldest first (`year.asc`), and mixes fixed-price and auction rows unless `sort` and `listingTypes` are sent.
-  - Estate sales leave out auctions unless `saleTypes` is empty or names `OnlineOnlyAuctions`, and return sales that have already started.
+  - Estate sales include sales far from the city (62 miles in a test run); they leave out auctions unless `saleTypes` is empty or names `OnlineOnlyAuctions`, and return sales that have already started.
   - Kijiji, Chợ Tốt and Swappa read one results page per URL (Swappa 3) unless the page field is raised.
 - **Detail modes that cost more or add seller data**: Ricardo defaults to `detailed` (twice the price per row, adds seller name, profile and description): send `responseFormat: "concise"`. Bonanza details add USD 0.03 a row and seller fields: keep `includeDetails: false`. Gumtree and OfferUp details add seller names: keep `includeDetails: false`. Vestiaire Collective adds the seller's description unless `includeDescription: false`. Estate sales add street addresses only with `includeSourceAddress: true`: keep it false. LiveAuctioneers `includeDetails` defaults to true and adds the auction house's lot description: send false unless the user asks about condition. Chợ Tốt `enrichDetails` (default false) does not document what it adds: keep it false.
 - **Start fees that dominate small runs**: Vestiaire Collective USD 0.10 and Ricardo about USD 0.014 per run. Put several URLs or keywords in one run where the Actor accepts them, instead of many small runs.

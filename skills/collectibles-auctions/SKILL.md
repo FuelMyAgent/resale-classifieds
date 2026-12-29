@@ -40,6 +40,6 @@ Read before the first call in a conversation: `references/liveauctioneers-contra
 ## When things go wrong
 
 - The resale-listings server is not connected or returns an authorization error: tell the user to sign in to Apify for the resale-listings server in their app's connector or MCP settings (the plugin's Connectors tab in Claude), then retry.
-- Past results return zero lots: the `status=archive` URL form is the README's and was not confirmed live. Say so, offer a shorter or broader keyword, and rerun only after the user agrees.
+- Past results return zero lots: the keyword may be too narrow. Say so, offer a shorter or broader keyword, and rerun only after the user agrees.
 - Keyword searches return no past results: that is expected, since keywords give upcoming lots only. Run the archive URL after the user agrees.
 - The run failed or was blocked with no rows: only the start fee was charged. Offer a retry later.

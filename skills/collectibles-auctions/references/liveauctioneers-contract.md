@@ -32,7 +32,7 @@ LiveAuctioneers lists lots from many auction houses: art, antiques, jewelry, wat
 }
 ```
 
-- Sold results come **only** from a `/search/` URL with `status=archive` in `startUrls`; the keyword goes in `keyword=`, URL-encoded. These are the forms the README documents; a read-only check on 2026-12-17 could not open liveauctioneers.com (it served a bot challenge), so they were not confirmed live. If a run returns zero rows or an error, say so and offer a shorter keyword.
+- Sold results come **only** from a `/search/` URL with `status=archive` in `startUrls`; the keyword goes in `keyword=`, URL-encoded. A test run on 2026-12-29 confirmed this form: it returned a past lot with `priceType` `salePrice` and `auctionStatus` `done`. Rows from a URL have an empty `searchQuery`. If a run returns zero rows or an error, say so and offer a shorter keyword.
 - The README documents only the `keyword` and `status=archive` parameters; never add others (category, date or price parameters are not documented).
 - An empty search (no keyword and no URL) is not documented: always send one.
 
@@ -47,7 +47,7 @@ LiveAuctioneers lists lots from many auction houses: art, antiques, jewelry, wat
 | `price`, `priceType` | `salePrice` (price result of a past lot), `leadingBid` (current bid) or `buyNow` |
 | `currency` | the currency the lot is sold in |
 | `lowEstimate`, `highEstimate` | the auction house's estimate |
-| `leadingBid`, `bidCount` | current bid and number of bids |
+| `leadingBid`, `bidCount` | current bid and number of bids; `leadingBid` 0 with `bidCount` 0 means no bid yet, not a price of 0 |
 | `buyNowPrice` | buy-now price; 0 means none |
 | `sellerRating`, `sellerReviewCount` | the auction house's rating on LiveAuctioneers |
 | `location`, `countryCode` | lot city and region, country |
