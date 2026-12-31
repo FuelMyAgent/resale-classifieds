@@ -6,7 +6,7 @@ Paid Apify plans pay the same or less per row. On the top tiers (GOLD and above)
 
 A row is charged when it is written to the dataset. Every run also charges a start event for each started GB of the Actor's memory. **The start fee column below is the total per run at the Actor's default memory**; every Actor here runs at one start event by default. Rows are charged only when written, so a search that finds nothing usually charges only the start fee.
 
-Always estimate as **runs × start fee + rows × price per row**. A run response can include usage or cost fields (for example `usageTotalUsd`). Those are Apify's internal platform usage, not what the run is billed at, so never report them as the cost.
+Always estimate as **runs × start fee + rows × price per row**. A run response can include usage or cost fields (for example `usageTotalUsd`). Those depend on the account and its plan, so never report them as the cost.
 
 ## Local classifieds and marketplaces
 
